@@ -1,7 +1,7 @@
 Final Nats Repo - Ramp w/ Indexer, 22w scoring  
 
 
-Slot 1: SAWP 
+Slot 1: SAWP /n
 
 Slot 2: Left 7 block
 
