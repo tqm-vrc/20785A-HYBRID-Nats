@@ -1,3 +1,4 @@
+
 #include "vex.h"
 #include <thread> // important - lets us do 2 things at once
 // this is right long plus middle only
@@ -91,19 +92,19 @@ void drive_test(){
   thread s1 = thread(shooterLongDelay);
 chassis.set_turn_exit_conditions(0.5, 0, 50);
 chassis.turn_to_angle(-90);
-chassis.set_turn_exit_conditions(0.5, 0, 800);
-  chassis.drive_distance(-28);
+chassis.set_turn_exit_conditions(0.5, 0, 900);
+  chassis.drive_distance(-29);
   wait(1200, msec);
   setIndexerA("block");
   Intake.stop();
   Scraper.set(false);
   Intake.spin(fwd, 600, rpm);
   chassis.set_drive_exit_conditions(0, 0, 40);
-  chassis.drive_distance(10); // pace turn
+  chassis.drive_distance(10); 
   odom_constants();
-   chassis.set_swing_exit_conditions(0.7, 300, 1500);
-  chassis.right_swing_to_angle(120);
-  thread scr1 = thread(scraperFirst); //has to change to 135 due to relative, this was piecewisecoded
+  chassis.set_swing_exit_conditions(0.7, 300, 1500);
+  chassis.right_swing_to_angle(128);
+  thread scr1 = thread(scraperFirst);
   chassis.drive_distance(18);
   chassis.turn_to_angle(-58);
   wait(50, msec);
@@ -118,7 +119,7 @@ chassis.set_turn_exit_conditions(0.5, 0, 800);
   chassis.set_swing_exit_conditions(0.7, 0, 1000);
   Descore.set(true);
   chassis.drive_distance(24);
-  chassis.right_swing_to_angle(-115);
+  chassis.right_swing_to_angle(-118);
     Descore.set(false);
   chassis.drive_distance(-26);
   Descore.set(true);
