@@ -99,7 +99,7 @@ void drive_test(){
   chassis.drive_min_voltage = 11.8;
   setIndexerA("block");
   chassis.set_drive_exit_conditions(0.3, 100, 1200);
-  chassis.drive_distance(31);
+  chassis.drive_distance(31.3);
   Scraper.set(true);// 
   setIndexerA("block");
   Intake.spin(fwd, 600, rpm);
@@ -136,7 +136,7 @@ void drive_test(){
   chassis.set_drive_exit_conditions(0.3, 100, 800);
   chassis.set_drive_exit_conditions(0.2, 100, 2000);
   chassis.turn_to_angle(140);
-  /*
+
   chassis.drive_distance(43);
   chassis.turn_to_angle(90);
   Scraper.set(true);
@@ -149,7 +149,7 @@ void drive_test(){
   chassis.drive_distance(-24);
   chassis.drive_min_voltage = 10;
   Scraper.set(false);
-  wait(1200, msec); */
+  wait(1200, msec); 
 }
 
 /**
