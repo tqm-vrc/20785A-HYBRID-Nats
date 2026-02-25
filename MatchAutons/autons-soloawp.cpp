@@ -99,11 +99,11 @@ void drive_test(){
   chassis.drive_min_voltage = 11.8;
   setIndexerA("block");
   chassis.set_drive_exit_conditions(0.3, 100, 1200);
-  chassis.drive_distance(31.55);
-  Scraper.set(true);
+  chassis.drive_distance(31);
+  Scraper.set(true);// 
   setIndexerA("block");
   Intake.spin(fwd, 600, rpm);
-  chassis.set_turn_exit_conditions(0.1, 10, 800);
+  chassis.set_turn_exit_conditions(0.1, 10, 800); // 
   chassis.turn_to_angle(90.2);
   chassis.drive_min_voltage = 9;
   chassis.set_drive_exit_conditions(0.3, 100, 800);
