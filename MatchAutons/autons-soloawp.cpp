@@ -60,36 +60,36 @@ void IntakeLongDelay(){ // thread function
   wait(850, msec);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
-  wait(800, msec);
+  wait(1100, msec);
   setIndexerA("block");
   ;
 }
 
 void IntakeLongDelay2(){ // thread function
   setIndexerA("block");
-  wait(850, msec);
+  wait(700, msec);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
 }
 
 void scraperDelay1(){
-  wait(500, msec);
+  wait(400, msec);
   Scraper.set(true);
   wait(250, msec);
   Scraper.set(false);
-  wait(1750, msec);
+  wait(1770, msec);
   Scraper.set(true);
-  wait(250, msec);
+  wait(350, msec);
   Scraper.set(false);
 }
 
 void middleScoring(){
   Intake.stop(); 
   setIndexerA("block");
-  wait(1250, msec);
+  wait(1000, msec);
   setIndexerA("middle");
   Intake.spin(fwd, 600, rpm); 
-  wait(1000, msec);
+  wait(1250, msec);
   setIndexerA("block");
   ;
 }
@@ -98,51 +98,52 @@ void drive_test(){
   odom_constants();
   chassis.drive_min_voltage = 11.8;
   setIndexerA("block");
+  Intake.spin(fwd, 600, rpm);
   chassis.set_drive_exit_conditions(0.3, 100, 1200);
-  chassis.drive_distance(31.3);
+  chassis.drive_distance(30.2); // to disp
   Scraper.set(true);// 
   setIndexerA("block");
-  Intake.spin(fwd, 600, rpm);
   chassis.set_turn_exit_conditions(0.1, 10, 800); // 
-  chassis.turn_to_angle(90.2);
+  chassis.turn_to_angle(87); // turn to disp
   chassis.drive_min_voltage = 9;
-  chassis.set_drive_exit_conditions(0.3, 100, 800);
-  chassis.drive_distance(14);
-  chassis.set_turn_exit_conditions(0.05, 10, 100);
+  chassis.set_drive_exit_conditions(0.3, 100, 600);
+  chassis.drive_distance(14); // into disp
+  chassis.set_turn_exit_conditions(0.3, 50, 150);
   chassis.turn_to_angle(90);
-  chassis.set_turn_exit_conditions(0.3, 10, 800);
   setIndexerA("block");
   thread s1 = thread(IntakeLongDelay);
   chassis.drive_min_voltage = 11.8;
+  chassis.set_drive_exit_conditions(0, 10, 100);
+  chassis.drive_distance(-2);
+  chassis.set_turn_exit_conditions(0.3, 10, 100);
+  chassis.turn_to_angle(90);
   chassis.set_drive_exit_conditions(0.2, 100, 1200);
-  chassis.drive_distance(-28);
+  chassis.drive_distance(-26);
   Scraper.set(false);
   wait(1000, msec);
   chassis.left_swing_to_angle(233); // tuning needed
   thread scr1 = thread(scraperDelay1);
   chassis.set_drive_exit_conditions(0.2, 0, 1000);
-  chassis.drive_distance(24.5);
-  chassis.set_turn_exit_conditions(0, 10, 900);
-  chassis.turn_to_angle(179);
-   chassis.set_drive_exit_conditions(0.2, 0, 2000); // 
-  chassis.drive_distance(43);
-   chassis.set_drive_exit_conditions(0.2, 0, 800);
-  wait(100, msec);
+  chassis.drive_min_voltage = 11.8;
+  chassis.drive_distance(21);
+  chassis.set_turn_exit_conditions(0, 0, 700);
+  chassis.turn_to_angle(180);
+  chassis.set_drive_exit_conditions(0.2, 0, 2000); // 
+  chassis.drive_distance(44);
+  chassis.set_drive_exit_conditions(0.2, 0, 800);
   thread mid1 = thread(middleScoring);
   chassis.turn_to_angle(135);
-  chassis.set_drive_exit_conditions(0.3, 100, 100); 
-  chassis.drive_distance(-5); // not realistic just ramming with pace
-  wait(500, msec);
-  chassis.set_drive_exit_conditions(0.3, 100, 800);
+  chassis.set_drive_exit_conditions(0.3, 100, 50); 
+  chassis.drive_distance(-7); // not realistic just ramming with pace
+  wait(400, msec);
   chassis.set_drive_exit_conditions(0.2, 100, 2000);
-  chassis.turn_to_angle(140);
-
-  chassis.drive_distance(43);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(47);
+  chassis.turn_to_angle(87);
   Scraper.set(true);
   chassis.set_drive_exit_conditions(0.2, 100, 800);
   chassis.drive_distance(28);
-  wait(300, msec);
+  wait(200, msec);
   thread s2 = thread(IntakeLongDelay2);
   chassis.drive_min_voltage = 11.8;
   chassis.set_drive_exit_conditions(0.2, 100, 1200);
