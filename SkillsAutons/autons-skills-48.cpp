@@ -43,12 +43,32 @@ void odom_constants(){
   chassis.drive_min_voltage = 4;
 }
 
+void setIndexerA(std::string state_required){
+  if (state_required=="top"){
+    UpIndexer.set(true);
+    DownIndexer.set(false);
+  }
+  else if (state_required=="middle"){
+UpIndexer.set(false);
+    DownIndexer.set(true);
+  }
+  else if (state_required=="block"){
+      UpIndexer.set(true);
+  DownIndexer.set(true);
+  }
+  else{
+    ;
+  }
+
+}
 void shooterLongDelay(){ // thread function
-  wait(400, msec);
+  setIndexerA("block");
+  wait(600, msec);
   Descore.set(true);
-  Shooter.spin(fwd, 600, rpm);
-  wait(900, msec);
-  Shooter.stop();
+  setIndexerA("top");
+  Intake.spin(fwd, 600, rpm);
+  wait(2000, msec);
+  setIndexerA("block");
   Descore.set(false);
 }
 /**
@@ -87,54 +107,50 @@ odom_constants();
   RightMotor3.setStopping(hold); */
 
 void drive_test(){
-  chassis.drive_distance(19.8); // to disp
+  setIndexerA("block");
+  chassis.drive_distance(39.6); // to disp
   Intake.spin(fwd, 600, rpm);
   chassis.turn_to_angle(-90); // turn to disp
   Scraper.set(true);
   wait(500, msec);
   chassis.drive_min_voltage = 6;
   chassis.set_drive_exit_conditions(0.5, 0, 2000);
-  chassis.drive_distance(10);
+  chassis.drive_distance(20);
   chassis.drive_min_voltage = 4;
-  wait(1000, msec);
-  chassis.drive_distance(3);
+  wait(2000, msec);
+  chassis.drive_distance(6);
   wait(1000, msec);
   odom_constants();
-  chassis.drive_distance(-8); // back from disp
+  chassis.drive_distance(-16); // back from disp
   Scraper.set(false);
   chassis.turn_to_angle(0); // 
   chassis.set_drive_exit_conditions(0.2, 30, 4000);
-  chassis.drive_distance(-46.5);
+  chassis.drive_distance(-93);
   chassis.turn_to_angle(-90);
   chassis.set_drive_exit_conditions(0.5, 50, 2000);
-  chassis.drive_distance(-9); // into the right long goal
-  Shooter.spin(fwd, 600, rpm); // shoot into the right long
-  wait(3500, msec);
-  Shooter.stop();
-  Intake.spin(fwd, 600, rpm);
+  chassis.drive_distance(-18); // into the right long goal
+  thread s1 = thread(shooterLongDelay);  // shoot into the right long
   Scraper.set(true);
   wait(500, msec);
   chassis.set_drive_exit_conditions(0.3, 50, 2000);
-  chassis.drive_distance(16); // to right dispenser
+  chassis.drive_distance(32); // to right dispenser
   wait(1000, msec);
-  chassis.drive_distance(-5);
-  chassis.drive_distance(6);
+  chassis.drive_distance(-10);
+  chassis.drive_distance(12);
   wait(1000, msec);
   chassis.turn_to_angle(-86);
-  chassis.drive_distance(-15); // back to long
+  chassis.drive_distance(-30); // back to long
   Scraper.set(false);
-  Shooter.spin(fwd, 600, rpm);
-  wait(3500, msec);
-  Shooter.stop();
-  chassis.drive_distance(6); // detach from long
+  thread s2 = thread(shooterLongDelay);
+  chassis.drive_distance(12); // detach from long
   chassis.turn_to_angle(120);
-  chassis.drive_distance(-16); // slam into wall
+  chassis.drive_distance(-32); // slam into wall
   chassis.turn_to_angle(172);
-  chassis.drive_distance(6); // away from the parked zone into dispenser ready to RAM
+  chassis.drive_distance(12); // away from the parked zone into dispenser ready to RAM
   chassis.drive_min_voltage = 11.5;
   chassis.drive_max_voltage = 12;
   chassis.set_drive_exit_conditions(0.5, 0, 2000);
-  chassis.drive_distance(-29);
+  chassis.drive_distance(-30);
 
 
 
