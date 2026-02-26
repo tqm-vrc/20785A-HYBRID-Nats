@@ -59,13 +59,12 @@ UpIndexer.set(false);
 
 void shooterLongDelay(){ // thread function
   setIndexerA("block");
-  wait(600, msec);
+  wait(500, msec);
   Descore.set(true);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
-  wait(900, msec);
+  wait(1000, msec);
   setIndexerA("block");
-  Intake.stop();
   Descore.set(false);
 }
 /**
@@ -76,17 +75,21 @@ void shooterLongDelay(){ // thread function
   wait(760, msec);
   Scraper.set(true);
 }
+  void scraperSecond(){
+  wait(550, msec);
+  Scraper.set(true);
+}
 void drive_test(){
   odom_constants();
-  chassis.drive_distance(32); 
-  Scraper.set(true);// to disp
-  Descore.set(true);
+  chassis.drive_distance(30.987654321); 
+  Scraper.set(true);// to disp 
+  Descore.set(true); 
   setIndexerA("block");
   Intake.spin(fwd, 600, rpm);
-  chassis.turn_to_angle(-90);
+  chassis.turn_to_angle(-93);
   Descore.set(false); 
-  chassis.set_drive_exit_conditions(0.5, 0, 900);
-  chassis.drive_distance(20);
+  chassis.set_drive_exit_conditions(0.5, 0, 600);
+  chassis.drive_distance(18);
   wait(330, msec);
   odom_constants();
   thread s1 = thread(shooterLongDelay);
@@ -94,7 +97,7 @@ chassis.set_turn_exit_conditions(0.5, 0, 50);
 chassis.turn_to_angle(-90);
 chassis.set_turn_exit_conditions(0.5, 0, 900);
   chassis.drive_distance(-29);
-  wait(1200, msec);
+  wait(1500, msec);
   setIndexerA("block");
   Intake.stop();
   Scraper.set(false);
@@ -104,24 +107,24 @@ chassis.set_turn_exit_conditions(0.5, 0, 900);
   odom_constants();
   chassis.set_swing_exit_conditions(0.7, 300, 1500);
   chassis.right_swing_to_angle(128);
-  thread scr1 = thread(scraperFirst);
-  chassis.drive_distance(18);
-  chassis.turn_to_angle(-58);
+  thread scr1 = thread(scraperSecond);
+  chassis.drive_distance(21);
+  chassis.turn_to_angle(-50);
   wait(50, msec);
   chassis.set_drive_exit_conditions(0, 0, 1000);
-  chassis.drive_distance(-28);
+  chassis.drive_distance(-24);
   setIndexerA("middle");
   Intake.spin(forward, 600, rpm);
-  wait(900, msec);
+  wait(1200, msec);
   Intake.stop();
   chassis.set_drive_exit_conditions(0.5, 0, 1200);
   chassis.set_turn_exit_conditions(0.5, 0, 800);
   chassis.set_swing_exit_conditions(0.7, 0, 1000);
   Descore.set(true);
-  chassis.drive_distance(24);
-  chassis.right_swing_to_angle(-118);
+  chassis.drive_distance(25);
+  chassis.right_swing_to_angle(-110);
     Descore.set(false);
-  chassis.drive_distance(-26);
+  chassis.drive_distance(-24);
   Descore.set(true);
   wait(10, msec);
   Descore.set(false);
@@ -215,7 +218,6 @@ void tank_odom_test(){
  * Drives in a square while making a full turn in the process. Should
  * end where it started.
  */
-
 void holonomic_odom_test(){
   odom_constants();
   chassis.set_coordinates(0, 0, 0);
