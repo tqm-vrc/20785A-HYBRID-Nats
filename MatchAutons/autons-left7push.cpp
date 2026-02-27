@@ -32,10 +32,10 @@ void default_constants(){
 void odom_constants(){
   default_constants();
   chassis.heading_max_voltage = 10;
-  chassis.drive_max_voltage = 12;
+  chassis.drive_max_voltage = 10;
   chassis.drive_settle_error = 3;
   chassis.boomerang_lead = .5;
-  chassis.drive_min_voltage = 10;
+  chassis.drive_min_voltage = 9;
 }
 
 void setIndexerA(std::string state_required){
@@ -63,7 +63,7 @@ void shooterLongDelay(){ // thread function
   Descore.set(true);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
-  wait(1000, msec);
+  wait(1500, msec);
   setIndexerA("block");
   Descore.set(false);
 }
@@ -81,20 +81,20 @@ void shooterLongDelay(){ // thread function
 }
 void drive_test(){
   odom_constants();
-  chassis.drive_distance(30.987654321); 
+  chassis.drive_distance(32.475); 
   Scraper.set(true);// to disp 
   Descore.set(true); 
   setIndexerA("block");
   Intake.spin(fwd, 600, rpm);
-  chassis.turn_to_angle(-93);
+  chassis.turn_to_angle(-90);
   Descore.set(false); 
-  chassis.set_drive_exit_conditions(0.5, 0, 600);
+  chassis.set_drive_exit_conditions(0.5, 0, 640);
   chassis.drive_distance(18);
   wait(330, msec);
   odom_constants();
   thread s1 = thread(shooterLongDelay);
 chassis.set_turn_exit_conditions(0.5, 0, 50);
-chassis.turn_to_angle(-90);
+chassis.turn_to_angle(-89);
 chassis.set_turn_exit_conditions(0.5, 0, 900);
   chassis.drive_distance(-29);
   wait(1500, msec);
@@ -112,7 +112,7 @@ chassis.set_turn_exit_conditions(0.5, 0, 900);
   chassis.turn_to_angle(-50);
   wait(50, msec);
   chassis.set_drive_exit_conditions(0, 0, 1000);
-  chassis.drive_distance(-24);
+  chassis.drive_distance(-22);
   setIndexerA("middle");
   Intake.spin(forward, 600, rpm);
   wait(1200, msec);
@@ -121,15 +121,16 @@ chassis.set_turn_exit_conditions(0.5, 0, 900);
   chassis.set_turn_exit_conditions(0.5, 0, 800);
   chassis.set_swing_exit_conditions(0.7, 0, 1000);
   Descore.set(true);
-  chassis.drive_distance(25);
+  chassis.drive_distance(23);
   chassis.right_swing_to_angle(-110);
     Descore.set(false);
+    wait(100,msec);
   chassis.drive_distance(-24);
   Descore.set(true);
   wait(10, msec);
   Descore.set(false);
   chassis.turn_to_angle(-75);
-  chassis.drive_distance(-4);
+  chassis.drive_distance(-3);
   LeftMotor.setStopping(hold);
   LeftMotor2.setStopping(hold);
   LeftMotor3.setStopping(hold);
