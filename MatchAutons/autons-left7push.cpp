@@ -38,8 +38,9 @@ void odom_constants(){
   chassis.drive_min_voltage = 9;
 }
 
+
 void setIndexerA(std::string state_required){
- if (state_required=="top"){
+  if (state_required=="top"){
     UpIndexer.set(true);
     DownIndexer.set(false);
   }
@@ -59,13 +60,11 @@ UpIndexer.set(false);
 
 void shooterLongDelay(){ // thread function
   setIndexerA("block");
-  wait(500, msec);
-  Descore.set(true);
+  wait(1400, msec);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
   wait(1500, msec);
   setIndexerA("block");
-  Descore.set(false);
 }
 /**
  * The expected behavior is to return to the start position.
@@ -76,11 +75,10 @@ void shooterLongDelay(){ // thread function
   Scraper.set(true);
 }
   void scraperSecond(){
-  wait(550, msec);
+  wait(900, msec);
   Scraper.set(true);
 }
 void drive_test(){
-  odom_constants();
   chassis.drive_distance(31.54321); 
   Scraper.set(true);// to disp 
   Descore.set(true); 
@@ -88,13 +86,15 @@ void drive_test(){
   Intake.spin(fwd, 600, rpm);
   chassis.turn_to_angle(-90);
   Descore.set(false); 
+   chassis.drive_min_voltage = 7;
+  chassis.drive_max_voltage = 10;
   chassis.set_drive_exit_conditions(0.5, 0, 640);
-  chassis.drive_distance(18);
+  chassis.drive_distance(17.5);
   wait(330, msec);
   odom_constants();
   thread s1 = thread(shooterLongDelay);
 chassis.set_turn_exit_conditions(0.5, 0, 50);
-chassis.turn_to_angle(-89);
+chassis.turn_to_angle(-91);
 chassis.set_turn_exit_conditions(0.5, 0, 900);
   chassis.set_drive_exit_conditions(0, 0, 150);
   chassis.drive_distance(-3);
@@ -113,11 +113,11 @@ chassis.set_turn_exit_conditions(0.1, 0, 900);
   chassis.set_swing_exit_conditions(0.7, 300, 1500);
   chassis.right_swing_to_angle(128);
   thread scr1 = thread(scraperSecond);
-  chassis.drive_distance(21);
-  chassis.turn_to_angle(-50);
-  wait(50, msec);
+  chassis.drive_distance(24);
+  wait(100, msec);
+  chassis.turn_to_angle(-45);
   chassis.set_drive_exit_conditions(0, 0, 1000);
-  chassis.drive_distance(-22);
+  chassis.drive_distance(-23.5);
   setIndexerA("middle");
   Intake.spin(forward, 600, rpm);
   wait(1200, msec);
@@ -130,12 +130,11 @@ chassis.set_turn_exit_conditions(0.1, 0, 900);
   chassis.right_swing_to_angle(-110);
     Descore.set(false);
     wait(100,msec);
-  chassis.drive_distance(-24);
+  chassis.drive_distance(-23);
   Descore.set(true);
-  wait(10, msec);
+  wait(50, msec);
   Descore.set(false);
-  chassis.turn_to_angle(-75);
-  chassis.drive_distance(-3);
+  chassis.turn_to_angle(-90);
   LeftMotor.setStopping(hold);
   LeftMotor2.setStopping(hold);
   LeftMotor3.setStopping(hold);
@@ -147,7 +146,7 @@ chassis.set_turn_exit_conditions(0.1, 0, 900);
   LeftMotor3.stop();
   RightMotor.stop();
   RightMotor2.stop();
-  RightMotor3.stop();
+  RightMotor3.stop(); 
 
   
 
