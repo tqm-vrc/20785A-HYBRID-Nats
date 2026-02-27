@@ -39,7 +39,7 @@ void odom_constants(){
 }
 
 void setIndexerA(std::string state_required){
-  if (state_required=="top"){
+ if (state_required=="top"){
     UpIndexer.set(true);
     DownIndexer.set(false);
   }
@@ -81,7 +81,7 @@ void shooterLongDelay(){ // thread function
 }
 void drive_test(){
   odom_constants();
-  chassis.drive_distance(32.475); 
+  chassis.drive_distance(31.54321); 
   Scraper.set(true);// to disp 
   Descore.set(true); 
   setIndexerA("block");
@@ -96,7 +96,12 @@ void drive_test(){
 chassis.set_turn_exit_conditions(0.5, 0, 50);
 chassis.turn_to_angle(-89);
 chassis.set_turn_exit_conditions(0.5, 0, 900);
-  chassis.drive_distance(-29);
+  chassis.set_drive_exit_conditions(0, 0, 150);
+  chassis.drive_distance(-3);
+chassis.set_turn_exit_conditions(0.1, 0, 900);
+  chassis.turn_to_angle(-90);
+  chassis.set_drive_exit_conditions(0.5, 0, 700);
+  chassis.drive_distance(-26);
   wait(1500, msec);
   setIndexerA("block");
   Intake.stop();
