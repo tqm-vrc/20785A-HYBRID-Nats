@@ -83,7 +83,7 @@ void drive_test(){
   chassis.drive_min_voltage = 4;
   wait(200, msec);
   chassis.drive_distance(6);
-  wait(1000, msec); // block collect
+  wait(750, msec); // block collect
   odom_constants();
   chassis.drive_distance(-2);
   chassis.turn_to_angle(-90);
@@ -94,18 +94,18 @@ void drive_test(){
   chassis.turn_to_angle(-90);
   chassis.drive_min_voltage = 7;
   chassis.set_drive_exit_conditions(0.5, 200, 2000);
-  chassis.drive_distance(-80);
+  chassis.drive_distance(-85); //long drive
   chassis.drive_min_voltage = 4;
   chassis.turn_to_angle(0);
-  chassis.drive_distance(-10.5);
+  chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-15);
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
   wait(2500, msec);
   setIndexerA("block");
   Scraper.set(true);
-  chassis.drive_min_voltage = 6;
+  chassis.drive_min_voltage = 5;
   chassis.set_drive_exit_conditions(0.5, 0, 800);
   chassis.turn_to_angle(90);
   chassis.drive_distance(32);
@@ -135,14 +135,14 @@ void drive_test(){
   chassis.turn_to_angle(90);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(-13); // moving before long run
+  chassis.drive_distance(-12.2); // moving before long run
   chassis.turn_to_angle(90);
   chassis.drive_min_voltage = 7;
   chassis.set_drive_exit_conditions(0.5, 200, 2000);
   chassis.drive_distance(-80);
   chassis.drive_min_voltage = 4;
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(15);
+  chassis.turn_to_angle(-179.99);
+  chassis.drive_distance(12.2);
   chassis.turn_to_angle(-90);
   chassis.drive_distance(-10);
   setIndexerA("top");
@@ -165,12 +165,16 @@ void drive_test(){
   setIndexerA("block");
   Scraper.set(false);
   chassis.drive_min_voltage = 8;
-  chassis.drive_distance(4);
-  chassis.turn_to_angle(-40);
-  chassis.drive_distance(20);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(10);
-
+  chassis.drive_distance(8);
+  chassis.turn_to_angle(-55);
+  chassis.set_drive_exit_conditions(0.5, 200, 1500);
+  chassis.drive_distance(30);
+  chassis.turn_to_angle(-5);
+  Intake.spin(reverse, 600, rpm);
+  chassis.drive_min_voltage = 12;
+  chassis.drive_max_voltage = 12;
+  chassis.set_drive_exit_conditions(0.5, 200, 2500);
+  chassis.drive_distance(40);
   
 
 
@@ -178,8 +182,8 @@ void drive_test(){
 }
 
 
-// distance from one goalto another 46.5
-// distance from goal from parking bay position 9
+// distance from one goalto another roughly 93
+// distance from goal from parking bay position roughly 18
 
   /*chassis.drive_distance(6); // detach from long
   chassis.turn_to_angle(0);
