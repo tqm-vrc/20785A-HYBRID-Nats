@@ -79,11 +79,10 @@ void drive_test(){
   wait(500, msec);
   chassis.drive_min_voltage = 6;
   chassis.set_drive_exit_conditions(0.5, 0, 800);
-  chassis.drive_distance(20); // into disp
-  chassis.drive_min_voltage = 4;
-  wait(200, msec);
-  chassis.drive_distance(6);
-  wait(750, msec); // block collect
+  chassis.drive_distance(20.7); // into first disp
+  chassis.drive_min_voltage = 5;
+  wait(200, msec);  chassis.drive_distance(6);
+  wait(650, msec); // block collect
   odom_constants();
   chassis.drive_distance(-2);
   chassis.turn_to_angle(-90);
@@ -94,76 +93,79 @@ void drive_test(){
   chassis.turn_to_angle(-90);
   chassis.drive_min_voltage = 7;
   chassis.set_drive_exit_conditions(0.5, 200, 2000);
-  chassis.drive_distance(-85); //long drive
-  chassis.drive_min_voltage = 4;
+  chassis.drive_distance(-81); //long drive
+  chassis.drive_min_voltage = 6;
   chassis.turn_to_angle(0);
-  chassis.drive_distance(-12);
+  chassis.drive_distance(-8);
   chassis.turn_to_angle(90);
   chassis.drive_distance(-15);
   setIndexerA("top");
-  Intake.spin(fwd, 600, rpm);
-  wait(2500, msec);
+  Intake.spin(fwd, 600, rpm); //scoring first disp into other side of long goal 
+  wait(2200, msec);
   setIndexerA("block");
-  Scraper.set(true);
+  Scraper.set(true); //into second dispensor 
   chassis.drive_min_voltage = 5;
   chassis.set_drive_exit_conditions(0.5, 0, 800);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(32);
-  chassis.drive_min_voltage = 4;
-  wait(350, msec);
+  chassis.drive_distance(32); //into goal 
+  chassis.drive_min_voltage = 6; 
+  wait(250, msec);
   chassis.drive_distance(6);
-  wait(1500, msec);
+  wait(1100, msec); //dispensor wait time 
   chassis.drive_distance(-4);
   chassis.turn_to_angle(90);
   chassis.drive_distance(-28);
-  setIndexerA("top");
+  setIndexerA("top");// scoring 
   Intake.spin(fwd, 600, rpm);
-  wait(2500, msec);
+  wait(2200, msec);
   setIndexerA("block");
   chassis.drive_distance(11);
   chassis.turn_to_angle(0);
   chassis.set_drive_exit_conditions(0.2, 30, 4000);
   chassis.drive_distance(-92);
   chassis.turn_to_angle(90);
-  Scraper.set(true);
+  Scraper.set(true); //third dispensor 
   wait(300, msec);
   chassis.set_drive_exit_conditions(0.5, 0, 800);
   chassis.drive_distance(20);
   wait(200, msec);
-  chassis.drive_distance(5);
+  chassis.drive_distance(5); //into dispensor again
   Scraper.set(false);
   chassis.turn_to_angle(90);
   chassis.drive_distance(-10);
   chassis.turn_to_angle(0);
   chassis.drive_distance(-12.2); // moving before long run
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(90); //turn to right long goal channel
   chassis.drive_min_voltage = 7;
   chassis.set_drive_exit_conditions(0.5, 200, 2000);
-  chassis.drive_distance(-80);
+  chassis.drive_distance(-85); //along the right channel
   chassis.drive_min_voltage = 4;
   chassis.turn_to_angle(-179.99);
-  chassis.drive_distance(12.2);
+  chassis.drive_distance(-12.2); 
   chassis.turn_to_angle(-90);
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-15);
   setIndexerA("top");
-  Intake.spin(fwd, 600, rpm);
-  wait(2500, msec);
+  Intake.spin(fwd, 600, rpm); //shoot third disp blocks
+  wait(2000, msec);
   setIndexerA("block");
   Scraper.set(true);
   chassis.drive_min_voltage = 6;
+  chassis.drive_distance(4);
+  chassis.turn_to_angle(-90);
   chassis.set_drive_exit_conditions(0.5, 0, 800);
-  chassis.drive_distance(32);
-  chassis.drive_min_voltage = 4;
+  chassis.drive_distance(32); //into fourth disp
+  chassis.drive_min_voltage = 5;
   wait(350, msec);
   chassis.drive_distance(6);
-  wait(1500, msec);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(-32);
+  wait(1250, msec);
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(-90); //adjust angle
+  chassis.drive_distance(-32); //into long goal
   setIndexerA("top");
   Intake.spin(fwd, 600, rpm);
-  wait(2500, msec);
+  wait(1700, msec);
   setIndexerA("block");
-  Scraper.set(false);
+  Scraper.set(false); //park sequence
   chassis.drive_min_voltage = 8;
   chassis.drive_distance(8);
   chassis.turn_to_angle(-55);
@@ -174,7 +176,7 @@ void drive_test(){
   chassis.drive_min_voltage = 12;
   chassis.drive_max_voltage = 12;
   chassis.set_drive_exit_conditions(0.5, 200, 2500);
-  chassis.drive_distance(40);
+  chassis.drive_distance(20);
   
 
 
